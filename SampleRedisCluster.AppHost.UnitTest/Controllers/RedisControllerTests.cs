@@ -5,11 +5,11 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using RedisClusterSample.AppHost.Controllers;
+using SampleRedisCluster.AppHost.Controllers;
 
 using StackExchange.Redis;
 
-namespace RedisClusterSample.AppHost.UnitTest.Controllers;
+namespace SampleRedisCluster.AppHost.UnitTest.Controllers;
 
 public class RedisControllerTests
 {

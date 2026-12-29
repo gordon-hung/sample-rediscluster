@@ -1,4 +1,4 @@
-namespace RedisClusterSample.AppHost.UnitTest;
+namespace SampleRedisCluster.AppHost.UnitTest;
 
 public class WeatherForecastTests
 {

@@ -1,6 +1,6 @@
-# ghlearning-rediscluster-sample
+# sample-rediscluster
 
-[![.NET](https://github.com/gordon-hung/ghlearning-rediscluster-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-rediscluster-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-rediscluster-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-rediscluster-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-rediscluster-sample)
+[![.NET](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-rediscluster) [![codecov](https://codecov.io/gh/gordon-hung/sample-rediscluster/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-rediscluster)
 
 [English](README.md) | **繁體中文**
 
@@ -30,8 +30,8 @@
 
 | 專案 | 職責 |
 |---|---|
-| `RedisClusterSample.AppHost` | Web API。`RedisConnectionFactory` 依 `ConnectionStrings:Redis` 建立 `ConnectionMultiplexer` 並提供 `IDatabase`。 |
-| `RedisClusterSample.AppHost.UnitTest` | 所有 controller（以 NSubstitute 模擬 `IDatabase`）、`WeatherForecast` 與 `RedisConnectionFactory` 的單元測試，不需要 Redis 伺服器。 |
+| `SampleRedisCluster.AppHost` | Web API。`RedisConnectionFactory` 依 `ConnectionStrings:Redis` 建立 `ConnectionMultiplexer` 並提供 `IDatabase`。 |
+| `SampleRedisCluster.AppHost.UnitTest` | 所有 controller（以 NSubstitute 模擬 `IDatabase`）、`WeatherForecast` 與 `RedisConnectionFactory` 的單元測試，不需要 Redis 伺服器。 |
 
 ## 快速開始
 
@@ -51,10 +51,10 @@ docker compose up -d
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project RedisClusterSample.AppHost
+dotnet run --project SampleRedisCluster.AppHost
 ```
 
-在 Development 環境開啟 `/swagger` 試用 API，或使用 `RedisClusterSample.AppHost/RedisClusterSample.AppHost.http`。
+在 Development 環境開啟 `/swagger` 試用 API，或使用 `SampleRedisCluster.AppHost/SampleRedisCluster.AppHost.http`。
 
 ## 給 AI 代理
 

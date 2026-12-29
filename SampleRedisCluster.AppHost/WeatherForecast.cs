@@ -1,4 +1,4 @@
-namespace RedisClusterSample.AppHost
+namespace SampleRedisCluster.AppHost
 {
     public class WeatherForecast
     {

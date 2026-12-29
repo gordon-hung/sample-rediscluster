@@ -1,18 +1,17 @@
-﻿using System;
-using System.Text.Json;
+﻿using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using StackExchange.Redis;
 
-namespace RedisClusterSample.AppHost.Controllers;
+namespace SampleRedisCluster.AppHost.Controllers;
 [Route("api/[controller]")]
 [ApiController]
-public class ListController(
+public class StringController(
 	IDatabase database) : ControllerBase
 {
 	[HttpGet]
 	public async IAsyncEnumerable<WeatherForecast> GetAsync()
 	{
-		var key = string.Concat(typeof(ListController).Name, ":", nameof(GetAsync));
+		var key = string.Concat(typeof(StringController).Name, ":", nameof(GetAsync));
 
 		IEnumerable<WeatherForecast> weatherForecasts = default!;
 
@@ -26,23 +25,27 @@ public class ListController(
 				TemperatureC = Random.Shared.Next(-20, 55),
 			}).ToArray();
 
-			foreach (var weatherForecast in weatherForecasts.OrderBy(weatherForecast => weatherForecast.Date))
-			{
-				await database.ListRightPushAsync(
-					 key: key,
-					 value: JsonSerializer.Serialize(weatherForecast))
-					.ConfigureAwait(false);
-			}
-
-			await database.KeyExpireAsync(
+			await database.StringSetAsync(
 				key: key,
+				value: JsonSerializer.Serialize(weatherForecasts),
 				expiry: TimeSpan.FromMinutes(1))
 				.ConfigureAwait(false);
 		}
-
-		foreach (var entry in await database.ListRangeAsync(key).ConfigureAwait(false))
+		else
 		{
-			yield return JsonSerializer.Deserialize<WeatherForecast>((string)entry!)!;
+			var redisValue = await database.StringGetAsync(
+				key: key)
+				.ConfigureAwait(false);
+
+			if (!string.IsNullOrWhiteSpace(redisValue))
+			{
+				weatherForecasts = JsonSerializer.Deserialize<IEnumerable<WeatherForecast>>((string)redisValue!)!;
+			}
+		}
+
+		foreach (var weatherForecast in weatherForecasts)
+		{
+			yield return weatherForecast;
 		}
 	}
 }

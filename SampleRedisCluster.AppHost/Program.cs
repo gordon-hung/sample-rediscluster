@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Mvc;
-using RedisClusterSample.AppHost;
+using SampleRedisCluster.AppHost;
 using System.Net.Mime;
 using System.Text.Json.Serialization;
 

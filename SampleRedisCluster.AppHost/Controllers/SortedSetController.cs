@@ -4,7 +4,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using StackExchange.Redis;
 
-namespace RedisClusterSample.AppHost.Controllers;
+namespace SampleRedisCluster.AppHost.Controllers;
 [Route("api/[controller]")]
 [ApiController]
 public class SortedSetController(

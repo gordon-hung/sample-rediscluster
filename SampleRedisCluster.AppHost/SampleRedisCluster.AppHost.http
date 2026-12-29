@@ -1,0 +1,26 @@
+@SampleRedisCluster.AppHost_HostAddress = http://localhost:5188
+
+GET {{SampleRedisCluster.AppHost_HostAddress}}/api/string
+Accept: application/json
+
+###
+
+GET {{SampleRedisCluster.AppHost_HostAddress}}/api/hash
+Accept: application/json
+
+###
+
+GET {{SampleRedisCluster.AppHost_HostAddress}}/api/list
+Accept: application/json
+
+###
+
+GET {{SampleRedisCluster.AppHost_HostAddress}}/api/set
+Accept: application/json
+
+###
+
+GET {{SampleRedisCluster.AppHost_HostAddress}}/api/sortedset
+Accept: application/json
+
+###

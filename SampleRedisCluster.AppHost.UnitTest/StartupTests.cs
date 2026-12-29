@@ -6,10 +6,10 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using NSubstitute;
-using RedisClusterSample.AppHost.Controllers;
+using SampleRedisCluster.AppHost.Controllers;
 using StackExchange.Redis;
 
-namespace RedisClusterSample.AppHost.UnitTest;
+namespace SampleRedisCluster.AppHost.UnitTest;
 
 public class StartupTests
 {

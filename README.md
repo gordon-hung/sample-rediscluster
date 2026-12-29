@@ -1,6 +1,6 @@
-# ghlearning-rediscluster-sample
+# sample-rediscluster
 
-[![.NET](https://github.com/gordon-hung/ghlearning-rediscluster-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-rediscluster-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-rediscluster-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-rediscluster-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-rediscluster-sample)
+[![.NET](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-rediscluster) [![codecov](https://codecov.io/gh/gordon-hung/sample-rediscluster/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-rediscluster)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -30,8 +30,8 @@ Every controller generates five forecasts when its key does not exist, stores th
 
 | Project | Responsibility |
 |---|---|
-| `RedisClusterSample.AppHost` | Web API. `RedisConnectionFactory` creates the `ConnectionMultiplexer` from `ConnectionStrings:Redis` and exposes `IDatabase`. |
-| `RedisClusterSample.AppHost.UnitTest` | Unit tests for every controller (`IDatabase` is faked with NSubstitute), `WeatherForecast` and `RedisConnectionFactory`. No Redis server is needed. |
+| `SampleRedisCluster.AppHost` | Web API. `RedisConnectionFactory` creates the `ConnectionMultiplexer` from `ConnectionStrings:Redis` and exposes `IDatabase`. |
+| `SampleRedisCluster.AppHost.UnitTest` | Unit tests for every controller (`IDatabase` is faked with NSubstitute), `WeatherForecast` and `RedisConnectionFactory`. No Redis server is needed. |
 
 ## Getting started
 
@@ -51,10 +51,10 @@ Then build, test and run the API:
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project RedisClusterSample.AppHost
+dotnet run --project SampleRedisCluster.AppHost
 ```
 
-In Development, open `/swagger` to try the API, or use `RedisClusterSample.AppHost/RedisClusterSample.AppHost.http`.
+In Development, open `/swagger` to try the API, or use `SampleRedisCluster.AppHost/SampleRedisCluster.AppHost.http`.
 
 ## For AI agents
 

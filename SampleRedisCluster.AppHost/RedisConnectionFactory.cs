@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.Options;
 using StackExchange.Redis;
-using RedisClusterSample.AppHost;
+using SampleRedisCluster.AppHost;
 
-namespace RedisClusterSample.AppHost;
+namespace SampleRedisCluster.AppHost;
 
 internal class RedisConnectionFactory : IDisposable
 {

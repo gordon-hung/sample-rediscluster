@@ -3,16 +3,16 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using StackExchange.Redis;
 
-namespace RedisClusterSample.AppHost.Controllers;
+namespace SampleRedisCluster.AppHost.Controllers;
 [Route("api/[controller]")]
 [ApiController]
-public class HashController(
+public class ListController(
 	IDatabase database) : ControllerBase
 {
 	[HttpGet]
 	public async IAsyncEnumerable<WeatherForecast> GetAsync()
 	{
-		var key = string.Concat(typeof(HashController).Name, ":", nameof(GetAsync));
+		var key = string.Concat(typeof(ListController).Name, ":", nameof(GetAsync));
 
 		IEnumerable<WeatherForecast> weatherForecasts = default!;
 
@@ -26,13 +26,13 @@ public class HashController(
 				TemperatureC = Random.Shared.Next(-20, 55),
 			}).ToArray();
 
-			await database.HashSetAsync(
-				key: key,
-				hashFields: weatherForecasts
-				.OrderBy(weatherForecast => weatherForecast.Date)
-				.Select((weatherForecast, index) => new HashEntry(index, JsonSerializer.Serialize(weatherForecast)))
-				.ToArray())
-				.ConfigureAwait(false);
+			foreach (var weatherForecast in weatherForecasts.OrderBy(weatherForecast => weatherForecast.Date))
+			{
+				await database.ListRightPushAsync(
+					 key: key,
+					 value: JsonSerializer.Serialize(weatherForecast))
+					.ConfigureAwait(false);
+			}
 
 			await database.KeyExpireAsync(
 				key: key,
@@ -40,15 +40,9 @@ public class HashController(
 				.ConfigureAwait(false);
 		}
 
-		var hashValues = await database.HashGetAllAsync(key).ConfigureAwait(false);
-		foreach (var entry in hashValues.OrderBy(hash => hash.Name))
+		foreach (var entry in await database.ListRangeAsync(key).ConfigureAwait(false))
 		{
-			if (string.IsNullOrWhiteSpace(entry.Value))
-			{
-				continue;
-			}
-
-			yield return JsonSerializer.Deserialize<WeatherForecast>((string)entry.Value!)!;
+			yield return JsonSerializer.Deserialize<WeatherForecast>((string)entry!)!;
 		}
 	}
 }

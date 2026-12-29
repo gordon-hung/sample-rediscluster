@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\RedisClusterSample.AppHost\RedisClusterSample.AppHost.csproj" />
+    <ProjectReference Include="..\SampleRedisCluster.AppHost\SampleRedisCluster.AppHost.csproj" />
   </ItemGroup>
 
 </Project>

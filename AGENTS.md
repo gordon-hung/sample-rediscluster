@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-rediscluster-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-rediscluster**.
 
 ## Read the README first
 
@@ -15,12 +15,12 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-rediscluster-sample`
-- Solution: `RedisClusterSample.sln`
+- GitHub: `gordon-hung/sample-rediscluster`
+- Solution: `SampleRedisCluster.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Projects:
-  - `RedisClusterSample.AppHost.UnitTest/RedisClusterSample.AppHost.UnitTest.csproj` (tests)
-  - `RedisClusterSample.AppHost/RedisClusterSample.AppHost.csproj` (web)
+  - `SampleRedisCluster.AppHost.UnitTest/SampleRedisCluster.AppHost.UnitTest.csproj` (tests)
+  - `SampleRedisCluster.AppHost/SampleRedisCluster.AppHost.csproj` (web)
 
 ## Build and test
 

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
 
-namespace RedisClusterSample.AppHost.UnitTest;
+namespace SampleRedisCluster.AppHost.UnitTest;
 
 public class RedisConnectionFactoryTests
 {
