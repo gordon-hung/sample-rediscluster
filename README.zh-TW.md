@@ -1,6 +1,6 @@
 # sample-rediscluster
 
-[![.NET](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-rediscluster) [![codecov](https://codecov.io/gh/gordon-hung/sample-rediscluster/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-rediscluster)
+[![.NET](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-rediscluster) [![codecov](https://codecov.io/gh/gordon-hung/sample-rediscluster/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-rediscluster)
 
 [English](README.md) | **繁體中文**
 
