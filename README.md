@@ -1,6 +1,6 @@
 # sample-rediscluster
 
-[![.NET](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-rediscluster) [![codecov](https://codecov.io/gh/gordon-hung/sample-rediscluster/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-rediscluster)
+[![.NET](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-rediscluster/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-rediscluster) [![codecov](https://codecov.io/gh/gordon-hung/sample-rediscluster/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-rediscluster) [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=gordon-hung_sample-rediscluster&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=gordon-hung_sample-rediscluster)
 
 **English** | [繁體中文](README.zh-TW.md)
 
