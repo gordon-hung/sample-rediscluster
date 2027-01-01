@@ -14,22 +14,13 @@ public class HashController(
 	{
 		var key = string.Concat(typeof(HashController).Name, ":", nameof(GetAsync));
 
-		IEnumerable<WeatherForecast> weatherForecasts = default!;
-
 		if (!await database.KeyExistsAsync(
 			key: key)
 			.ConfigureAwait(false))
 		{
-			weatherForecasts = Enumerable.Range(1, 5).Select(index => new WeatherForecast
-			{
-				Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-				TemperatureC = Random.Shared.Next(-20, 55),
-			}).ToArray();
-
 			await database.HashSetAsync(
 				key: key,
-				hashFields: weatherForecasts
-				.OrderBy(weatherForecast => weatherForecast.Date)
+				hashFields: WeatherForecasts.CreateNextFiveDays()
 				.Select((weatherForecast, index) => new HashEntry(index, JsonSerializer.Serialize(weatherForecast)))
 				.ToArray())
 				.ConfigureAwait(false);
@@ -41,14 +32,9 @@ public class HashController(
 		}
 
 		var hashValues = await database.HashGetAllAsync(key).ConfigureAwait(false);
-		foreach (var entry in hashValues.OrderBy(hash => hash.Name))
+		foreach (var weatherForecast in WeatherForecasts.Deserialize(hashValues.OrderBy(hash => hash.Name).Select(hash => hash.Value)))
 		{
-			if (string.IsNullOrWhiteSpace(entry.Value))
-			{
-				continue;
-			}
-
-			yield return JsonSerializer.Deserialize<WeatherForecast>((string)entry.Value!)!;
+			yield return weatherForecast;
 		}
 	}
 }

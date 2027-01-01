@@ -14,19 +14,11 @@ public class SetController(
 	{
 		var key = string.Concat(typeof(SetController).Name, ":", nameof(GetAsync));
 
-		IEnumerable<WeatherForecast> weatherForecasts = default!;
-
 		if (!await database.KeyExistsAsync(
 			key: key)
 			.ConfigureAwait(false))
 		{
-			weatherForecasts = Enumerable.Range(1, 5).Select(index => new WeatherForecast
-			{
-				Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-				TemperatureC = Random.Shared.Next(-20, 55),
-			}).ToArray();
-
-			foreach (var weatherForecast in weatherForecasts.OrderBy(weatherForecast => weatherForecast.Date))
+			foreach (var weatherForecast in WeatherForecasts.CreateNextFiveDays())
 			{
 				await database.SetAddAsync(
 					 key: key,
@@ -40,20 +32,8 @@ public class SetController(
 				.ConfigureAwait(false);
 		}
 
-		weatherForecasts = [];
 		var redisValues = await database.SetMembersAsync(key).ConfigureAwait(false);
-		foreach (var redisValue in redisValues)
-		{
-			if (string.IsNullOrWhiteSpace(redisValue))
-			{
-				continue;
-			}
-
-			weatherForecasts = weatherForecasts.Append(JsonSerializer.Deserialize<WeatherForecast>((string)redisValue!)!);
-
-		}
-
-		foreach (var weatherForecast in weatherForecasts.OrderBy(weatherForecast => weatherForecast.Date))
+		foreach (var weatherForecast in WeatherForecasts.Deserialize(redisValues).OrderBy(weatherForecast => weatherForecast.Date))
 		{
 			yield return weatherForecast;
 		}

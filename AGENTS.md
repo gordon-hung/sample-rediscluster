@@ -45,6 +45,7 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 ## Project notes
 
 - Controllers depend on StackExchange.Redis `IDatabase`; fake it with NSubstitute in tests. Unit tests must not need a running Redis.
+- Each controller shows one Redis data type and keeps its own Redis commands. The sample data and the JSON reading they share are in `WeatherForecasts`; do not copy them into a controller.
 - StackExchange.Redis 3.x adds implicit conversions from `RedisValue` to spans, so `JsonSerializer.Deserialize` needs an explicit `(string)` cast.
 - `RedisConnectionFactory` is `internal`; the test project sees it through `InternalsVisibleTo`.
 - The password in `appsettings.json` and `docker-compose.yml` is for the local Docker cluster only.

@@ -31,7 +31,7 @@ Every controller generates five forecasts when its key does not exist, stores th
 | Project | Responsibility |
 |---|---|
 | `SampleRedisCluster.AppHost` | Web API. `RedisConnectionFactory` creates the `ConnectionMultiplexer` from `ConnectionStrings:Redis` and exposes `IDatabase`. |
-| `SampleRedisCluster.AppHost.UnitTest` | Unit tests for every controller (`IDatabase` is faked with NSubstitute), `WeatherForecast` and `RedisConnectionFactory`. No Redis server is needed. |
+| `SampleRedisCluster.AppHost.UnitTest` | Unit tests for every controller (`IDatabase` is faked with NSubstitute), `WeatherForecast`, `WeatherForecasts` and `RedisConnectionFactory`. No Redis server is needed. |
 
 ## Getting started
 

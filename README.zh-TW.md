@@ -31,7 +31,7 @@
 | 專案 | 職責 |
 |---|---|
 | `SampleRedisCluster.AppHost` | Web API。`RedisConnectionFactory` 依 `ConnectionStrings:Redis` 建立 `ConnectionMultiplexer` 並提供 `IDatabase`。 |
-| `SampleRedisCluster.AppHost.UnitTest` | 所有 controller（以 NSubstitute 模擬 `IDatabase`）、`WeatherForecast` 與 `RedisConnectionFactory` 的單元測試，不需要 Redis 伺服器。 |
+| `SampleRedisCluster.AppHost.UnitTest` | 所有 controller（以 NSubstitute 模擬 `IDatabase`）、`WeatherForecast`、`WeatherForecasts` 與 `RedisConnectionFactory` 的單元測試，不需要 Redis 伺服器。 |
 
 ## 快速開始
 

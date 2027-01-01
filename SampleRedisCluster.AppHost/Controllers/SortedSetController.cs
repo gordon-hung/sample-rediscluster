@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Reflection;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using StackExchange.Redis;
@@ -15,24 +14,16 @@ public class SortedSetController(
 	{
 		var key = string.Concat(typeof(SortedSetController).Name, ":", nameof(GetAsync));
 
-		IEnumerable<WeatherForecast> weatherForecasts = default!;
-
 		if (!await database.KeyExistsAsync(
 			key: key)
 			.ConfigureAwait(false))
 		{
-			weatherForecasts = Enumerable.Range(1, 5).Select(index => new WeatherForecast
-			{
-				Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-				TemperatureC = Random.Shared.Next(-20, 55),
-			}).ToArray();
-
-			foreach (var weatherForecast in weatherForecasts.OrderBy(weatherForecast => weatherForecast.Date).Select((weatherForecast, index) => new { Index = index, WeatherForecast = weatherForecast }))
+			foreach (var (index, weatherForecast) in WeatherForecasts.CreateNextFiveDays().Index())
 			{
 				await database.SortedSetAddAsync(
 					 key: key,
-					 member: JsonSerializer.Serialize(weatherForecast.WeatherForecast),
-					 weatherForecast.Index)
+					 member: JsonSerializer.Serialize(weatherForecast),
+					 score: index)
 					.ConfigureAwait(false);
 			}
 
@@ -42,20 +33,8 @@ public class SortedSetController(
 				.ConfigureAwait(false);
 		}
 
-		weatherForecasts = [];
 		var redisValues = await database.SortedSetRandomMembersAsync(key, 5).ConfigureAwait(false);
-		foreach (var redisValue in redisValues)
-		{
-			if (string.IsNullOrWhiteSpace(redisValue))
-			{
-				continue;
-			}
-
-			weatherForecasts = weatherForecasts.Append(JsonSerializer.Deserialize<WeatherForecast>((string)redisValue!)!);
-
-		}
-
-		foreach (var weatherForecast in weatherForecasts.OrderBy(weatherForecast => weatherForecast.Date))
+		foreach (var weatherForecast in WeatherForecasts.Deserialize(redisValues).OrderBy(weatherForecast => weatherForecast.Date))
 		{
 			yield return weatherForecast;
 		}
